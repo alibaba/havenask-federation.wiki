@@ -1,5 +1,3 @@
-# 通过reindex功能，将ES数据导入Havenask
-
 # 功能说明
 
 在fed创建的实时模式索引，可以支持index、bulk接口。reindex功能获取源端数据后，使用bulk接口将数据写入目标索引，所以可以通过redinex功能将ES的数据导入Havenask。
