@@ -253,7 +253,7 @@ fed暂不兼容es的search接口，因此使用havenask sql查询需要引入�
         public static void main(String[] args) throws IOException {
             // 创建RestClientBuilder实例, 通过builder创建rest client
             RestClientBuilder builder = RestClient.builder(
-                    new HttpHost("47.99.245.179", 9200, "http")
+                    new HttpHost("127.0.0.1", 9200, "http")
             );
             RestHighLevelClient client = new RestHighLevelClient(builder);
     
