@@ -1,4 +1,4 @@
-fed支持两种索引模式，目前默认创建的是lucene索引，支持所有非xpack的API：[https://www.elastic.co/guide/en/elasticsearch/reference/7.10/rest-apis.html](https://www.elastic.co/guide/en/elasticsearch/reference/7.10/rest-apis.html)
+Fed支持两种索引模式，默认创建的是lucene索引，支持所有非xpack的API：[https://www.elastic.co/guide/en/elasticsearch/reference/7.10/rest-apis.html](https://www.elastic.co/guide/en/elasticsearch/reference/7.10/rest-apis.html)
 
 如果创建的是havenask索引，即通过如下示例命令创建的索引：
 
