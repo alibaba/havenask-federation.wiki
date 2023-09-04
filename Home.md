@@ -19,3 +19,8 @@ Havenask-federation承担三种角色：master、data、coordinate，其中data�
 
 ![image](https://user-images.githubusercontent.com/5070449/226837197-3d591392-9b24-4032-877b-fc4534c2c64a.png)
 
+# Havenask-federation资料
+* [快速开始](https://github.com/alibaba/havenask-federation/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
+* [使用Elasticsearch SDK访问Havenask](https://github.com/alibaba/havenask-federation/wiki/%E4%BD%BF%E7%94%A8Elasticsearch%C2%A0SDK%E8%AE%BF%E9%97%AEHavenask)
+* [Fed对elasticsearch API的兼容](https://github.com/alibaba/havenask-federation/wiki/Fed%E5%AF%B9elasticsearch-API%E7%9A%84%E5%85%BC%E5%AE%B9)
+* [Havenask sql API介绍](https://github.com/alibaba/havenask-federation/wiki/havenask-sql-API%E4%BB%8B%E7%BB%8D)
