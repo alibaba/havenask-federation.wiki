@@ -61,3 +61,10 @@ Havenask sql语法具体功能请参见：[SQL语法](https://github.com/alibaba
 
 # 自定义函数
 Havenask sql在检索过程中支持 UDF 和 UDAF 两种类型的自定义函数，具体功能请参见：[UDF](https://github.com/alibaba/havenask/wiki/UDF) 和 [UDAF](https://github.com/alibaba/havenask/wiki/UDAF)
+
+# 注意事项
+* havenask sql如果需要查询明细数据，则索引名称要带上_summary_后缀，并带上_id过滤条件查询，示例如下：
+```
+GET /_havenask/sql?query=select * from test_summary_ where _id = 'xxx'
+GET /_havenask/sql?query=select * from test_summary_ where _id in ('xxx', 'xxx')
+```
