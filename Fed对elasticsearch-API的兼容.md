@@ -22,16 +22,18 @@ havenask索引目前能支持的elasticsearch API如下：
 
 支持：
 
-*   Index API：[https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-index\_.html](https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-index_.html)
+*   Index API：[https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-index_.html](https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-index_.html)
     
 *   Delete API：[https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-delete.html](https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-delete.html)
     
 *   Bulk API：[https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-bulk.html](https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-bulk.html)
+
+*   Update API：[https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-update.html](https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-update.html)
     
+*   Get API：[https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-get.html](https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-get.html)
 
-不支持：
+*   Multi Get API：[https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-multi-get.html](https://www.elastic.co/guide/en/elasticsearch/reference/7.10/docs-multi-get.html)
 
-Update API、Get API、Multi Get API
 
 ### Search相关API
 
