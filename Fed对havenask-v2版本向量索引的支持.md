@@ -5,7 +5,7 @@ fed的向量字段类型使用兼容ES的方式，ES向量字段类型使用参�
 [https://www.elastic.co/guide/en/elasticsearch/reference/current/dense-vector.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/dense-vector.html)
 
 ### 使用示例：
-``` json
+```
 PUT vector_index
 {
   "settings": {
