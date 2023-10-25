@@ -1,3 +1,4 @@
+## 简介
 havenask向量索引功能介绍文档：[向量索引](https://github.com/alibaba/havenask/wiki/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95)
 
 fed的向量字段类型使用兼容ES的方式，ES向量字段类型使用参见：
