@@ -50,7 +50,7 @@ dot_product(内积)
 ```
 ## 配置index_options
 ### 使用示例
-```json
+```
 PUT vector_index
 {
   "settings": {
