@@ -31,7 +31,7 @@ dense_vector支持以下参数：
 | type | 是 | String | | 向量索引type设置为dense_vector | 
 | dims | 是 | Integer | | 向量的维度 | dimension |
 | similarity | 否 | String | l2_norm | 向量相似度参数。<br>支持l2_norm（欧式距离）、dot_product（内积）,默认为l2_norm | distance_type |
-| index_options | 否 | Map | | 向量索引的自定义参数 | 
+| index_options | 否 | Map | | 向量索引的自定义参数<br>不配置index_options参数时，默认使用hnsw算法| 
 
 #### Valid values for similarity
 ```shell
@@ -80,7 +80,7 @@ PUT vector_index
 ### index_options参数说明
 | 参数名称 | 是否必须 | 字段类型 | 默认值 | 参数说明 |
 | --- | --- | --- | --- | --- |
-| type | 是 | String | hnsw | 向量索引类型，包括hnsw、linear、qc |
+| type | 是 | String | hnsw | 向量索引类型，包括hnsw、linear、qc，<br>设置index_options则必须设置此项。|
 | embedding_delimiter | 否 | String | , | 向量分隔符，默认是"," |
 | major_order | 否 | String | row | 数据存储方式，目前支持如下两种<br>* col （按列存, 对dimension有要求，必须是2的幂次方, 性能更优）<br>* row（按行存，默认使用）|
 | ignore_invalid_doc | 否 | Boolean | true | 是否忽略有问题的向量数据，true忽略异常数据，false不忽略。<br>忽略异常数据时，异常数据的其他字段可以正常检索，只是无法通过向量索引进行召回。 |
@@ -88,8 +88,8 @@ PUT vector_index
 | is_embedding_saved | 否 | Boolean | false | 是否保存原始向量,默认关闭。<br>如果开启INT8/FP16量化且开启实时检索，务必开启该选项，否则会导致批次增量构建失败 |
 | min_scan_doc_cnt | 否 | Integer | 10000 | 召回候选集的个数最小值,默认是10000。<br>和proxima.qc.searcher.scan_ratio的概念类似。两者都配置的情况下，取两者的最大值.<br>scan_ratio&min_scan_doc_cnt不是越大越好，太大的话，会极大影响性能&延迟。<br>一般而言, 若召回topk个向量，min_scan_doc_cnt的建议大小为max(10000, 100 * topk)，scan_ratio为max(10000, 100 * topk)/total_doc_cnt, 具体的还得结合数据规模、召回率以及性能等参数。<br>之所以存在两个类似参数，主要是由于实时以及多类目场景下的需求。一般用户只需要配置scan_ratio即可<br>proxima.qc.searcher.scan_ratio参数详情见qc索引search_index_params参数。
 | linear_build_threshold | 否 | Integer | 10000 | 线性构建的阈值，若文档数量低于该阈值，则会使用线性构建。<br>默认是10000，用线性构建可以保证召回结果无损, 但是若数据规模较大时，性能极差。 |
-| build_index_params | 否 | Map | 无 | 索引构建参数，具体见下文各索引的build_index_params参数。 |
-| search_index_params | 否 | Map | 无 | 索引检索参数，具体见下文各索引的search_index_params参数。 |
+| build_index_params | 否 | Map | 无 | 索引构建参数，与index_options设置的type类型相关，具体见下文各索引的build_index_params参数。 |
+| search_index_params | 否 | Map | 无 | 索引检索参数，与index_options设置的type类型相关，具体见下文各索引的search_index_params参数。 |
 
 ### 参数模板
 用户可以根据实际需求自行调整部分参数
@@ -150,6 +150,7 @@ HNSW是Hierarchical Navigable Small World的简称，是一种基于分层小世
 | proxima.hnsw.searcher.ef | Integer | 500 | 用于控制在线检索时考察的子图范围大小。该值越大，召回越高，性能越差，建议取值[100,1000]。 |
 
 ### linear索引
+线性扫描算法（Linear Scan Algorithm），也称为暴力搜索算法（Brute Force Search Algorithm）。它是一种简单直接的向量检索方法，适用于小规模数据集和简单的相似度度量。线性扫描算法的基本思想是逐个比较查询向量与数据库中的每个向量，然后根据相似度度量方法计算它们之间的相似度，并返回最相似的向量作为检索结果。用线性构建可以保证召回结果无损。但该算法的计算复杂度较高，在数据规模较大时，性能极差。
 #### linear索引build_index_params参数
 | **参数名** | **类型** | **默认值** | **说明** |
 | --- | --- | --- | --- |
@@ -158,6 +159,9 @@ HNSW是Hierarchical Navigable Small World的简称，是一种基于分层小世
 #### linear索引search_index_params参数
 无
 ### qc索引
+QC(Quantized Clustering)是Proxima开发的基于kmeans聚类的向量检索算法。先利用向量文档聚类n个中心点，并将每个文档归属到离其最近的中心点下，进而构建出n个倒排链。n个中心点及其对应的倒排链就是QC索引的主要内容。检索时，请求先和部分中心点进行距离计算，并从中挑选距离最近的多个中心点，接着，请求和中心点对应倒排链下的文档进行距离计算，最终返回距离最近的topk个文档结果。
+<br>特别的, QC支持了数值fp16/int8量化功能，可以减少索引大小、提升检索性能。但是，对召回效果可能有损。用户可以根据业务需要，权衡是否需要配置。
+<br>QC算法适用实时数据场景，亦或者有GPU资源，且对延迟要求较高的场景。
 #### qc索引build_index_params参数
 | **参数名** | **类型** | **默认值** | **说明** |
 | --- | --- | --- | --- |
