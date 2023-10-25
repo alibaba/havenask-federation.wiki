@@ -1,0 +1,180 @@
+havenask向量索引功能介绍文档：[向量索引](https://github.com/alibaba/havenask/wiki/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95)
+
+fed的向量字段类型使用兼容ES的方式，ES向量字段类型使用参见：
+[https://www.elastic.co/guide/en/elasticsearch/reference/current/dense-vector.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/dense-vector.html)
+
+### 使用示例：
+``` json
+PUT vector_index
+{
+  "settings": {
+    "index.engine": "havenask"
+  },
+  "mappings": {
+    "properties": {
+      "vector_field": {
+        "type": "dense_vector",
+        "dims": 2
+      }
+    }
+  }
+}
+```
+但是ES只支持hnsw算法，havenask支持更多能力，所以在兼容ES配置字段的情况下，fed扩展了更多字段来支持havenask向量索引的完整能力。
+
+### 参数说明：
+dense_vector支持以下参数：
+
+| 参数名称 | 是否必须 | 字段类型 | 默认值 | 参数说明 | havenask对应字段 |
+| --- | --- | --- | --- | --- | --- |
+| type | 是 | String | | 向量索引type设置为dense_vector | 
+| dims | 是 | Integer | | 向量的维度 | dimension |
+| similarity | 否 | String | l2_norm | 向量相似度参数，支持l2_norm（欧式距离）、dot_product（内积） | distance_type |
+| index_options | 否 | Map | | 向量索引的自定义参数 | 
+
+#### Valid values for similarity
+```shell
+l2_norm(欧式距离)
+	基于欧氏距离来计算向量间的相似度。doc的_socre值基于以下公式计算
+	_score = 1/(1 + l2_norm(query, vector)^2)
+	欧氏距离计算两点之间的直线距离，距离值越小越相似
+
+dot_product(内积)
+	计算两个向量间的内积。
+	注意，如果选择了该选项，则所有的向量都必须被归一化，包括写入以及查询的向量。
+	doc的_score由以下公式计算
+	_score = (1 + dot_product(query, vector)) / 2
+	内积距离计算的是两个向量在方向上的差距，夹角越小越相似，因此内积越大越相似。
+	内积更适合计算向量的方向而不是大小，通常用于推荐场景。
+```
+## 配置index_options
+### 使用示例
+```json
+PUT vector_index
+{
+  "settings": {
+    "index.engine": "havenask"
+  },
+  "mappings": {
+    "properties": {
+      "vector_field": {
+        "type": "dense_vector",
+        "dims": 128,
+        "index_options":{
+          "type":"qc",
+          "embedding_delimiter": ",",
+          "enable_recall_report": "true",
+          "min_scan_doc_cnt":"20000",
+          "linear_build_threshold": "10000",
+          "build_index_params": {},
+          "search_index_params": {
+          	"proxima.qc.searcher.scan_ratio":0.10
+          }
+        }
+      }
+    }
+  }
+}
+```
+### index_options参数说明
+| 参数名称 | 是否必须 | 字段类型 | 默认值 | 参数说明 |
+| --- | --- | --- | --- | --- |
+| type | 是 | String | hnsw | 向量索引类型，包括hnsw、linear、qc |
+| embedding_delimiter | 否 | String | , | 向量分隔符，默认是"," |
+| major_order | 否 | String | row | 数据存储方式，目前支持如下两种<br>* col （按列存, 对dimension有要求，必须是2的幂次方, 性能更优）<br>* row（按行存，默认使用）|
+| ignore_invalid_doc | 否 | Boolean | true | 是否忽略有问题的向量数据，true忽略异常数据，false不忽略。<br>忽略异常数据时，异常数据的其他字段可以正常检索，只是无法通过向量索引进行召回。 |
+| enable_recall_report | 否 | Boolean | false | 是否开启召回率指标汇报 |
+| is_embedding_saved | 否 | Boolean | false | 是否保存原始向量,默认关闭。<br>如果开启INT8/FP16量化且开启实时检索，务必开启该选项，否则会导致批次增量构建失败 |
+| min_scan_doc_cnt | 否 | Integer | 10000 | 召回候选集的个数最小值,默认是10000。<br>和proxima.qc.searcher.scan_ratio的概念类似。两者都配置的情况下，取两者的最大值.<br>scan_ratio&min_scan_doc_cnt不是越大越好，太大的话，会极大影响性能&延迟。<br>一般而言, 若召回topk个向量，min_scan_doc_cnt的建议大小为max(10000, 100 * topk)，scan_ratio为max(10000, 100 * topk)/total_doc_cnt, 具体的还得结合数据规模、召回率以及性能等参数。<br>之所以存在两个类似参数，主要是由于实时以及多类目场景下的需求。一般用户只需要配置scan_ratio即可<br>proxima.qc.searcher.scan_ratio参数详情见qc索引search_index_params参数。
+| linear_build_threshold | 否 | Integer | 10000 | 线性构建的阈值，若文档数量低于该阈值，则会使用线性构建。<br>默认是10000，用线性构建可以保证召回结果无损, 但是若数据规模较大时，性能极差。 |
+| build_index_params | 否 | Map | 无 | 索引构建参数，具体见下文各索引的build_index_params参数。 |
+| search_index_params | 否 | Map | 无 | 索引检索参数，具体见下文各索引的search_index_params参数。 |
+
+### 参数模板
+用户可以根据实际需求自行调整部分参数
+
+- FP32
+```json
+"vector_field": {
+  "type": "dense_vector",
+  "dims": 128,
+  "similarity":"dot_product",
+  "index_options":{
+    "type":"qc",
+    "enable_recall_report": "true",
+    "min_scan_doc_cnt":"10000",
+    "linear_build_threshold": "10000",
+    "build_index_params": {},
+    "search_index_params": {
+      "proxima.qc.searcher.scan_ratio":0.05
+    }
+  }
+}
+```
+
+- INT8量化
+```json
+"vector_field": {
+  "type": "dense_vector",
+  "dims": 128,
+  "similarity":"dot_product",
+  "index_options":{
+    "type":"qc",
+    "enable_recall_report": "true",
+    "min_scan_doc_cnt":"10000",
+    "linear_build_threshold": "10000",
+    "build_index_params": {
+      "proxima.qc.builder.quantize_by_centroid":true,
+      "proxima.qc.builder.quantizer_class":"Int8QuantizerConverter"
+    },
+    "search_index_params": {
+      "proxima.qc.searcher.scan_ratio":0.05
+    }
+  }
+}
+```
+
+### hnsw索引
+HNSW是Hierarchical Navigable Small World的简称，是一种基于分层小世界图检索算法的向量索引。HNSW与QC相比，不需要经过多次调参即可获得比较好的召回率和查询性能。但是HNSW的索引大小要远大于Qc，内存的开销也远大于Qc。HNSW索引需要将type参数设置为hnsw。
+#### hnsw索引build_index_params参数
+| **参数名** | **类型** | **默认值** | **说明** |
+| --- | --- | --- | --- |
+| proxima.hnsw.builder.max_neighbor_count | Integer | 100 | 指定图中节点最大邻居数。该值越大，代表图的连通性越好，相应的构图成本和索引size也会增加。一般不超过特征维度。最大为65535个。 |
+| proxima.hnsw.builder.efconstruction | Integer | 500 | 指控制图构建过程中近邻扫描区域大小，该值越大，离线构图质量越好，索引构建越慢。 |
+| proxima.hnsw.builder.thread_count | Integer | 0 | 构建时开启线程数量，设置为0时为cpu核数 |
+
+#### hnsw索引search_index_params参数
+| **参数名** | **类型** | **默认值** | **说明** |
+| --- | --- | --- | --- |
+| proxima.hnsw.searcher.ef | Integer | 500 | 用于控制在线检索时考察的子图范围大小。该值越大，召回越高，性能越差，建议取值[100,1000]。 |
+
+### linear索引
+#### linear索引build_index_params参数
+| **参数名** | **类型** | **默认值** | **说明** |
+| --- | --- | --- | --- |
+| proxima.linear.builder.column_major_order | String | false | 构建的时候特征用行排（false）/列排（true） |
+
+#### linear索引search_index_params参数
+无
+### qc索引
+#### qc索引build_index_params参数
+| **参数名** | **类型** | **默认值** | **说明** |
+| --- | --- | --- | --- |
+| proxima.qc.builder.train_sample_count | Integer | 0 | 指定训练数据量，如果为0则使用全部数据 |
+| proxima.qc.builder.thread_count | Integer | 0 | 构建时开启线程数量，设置为0时为cpu核数 |
+| proxima.qc.builder.centroid_count | String | 可选 | 聚类中心点参数，支持层次聚类。层之间用“*”分隔。<br>一层聚类示例：1000<br>两层示例：100\*100<br>如果使用两层中心点，一般第一次中心点数量比第二层多，效果更好。经验值是第一层是第二层10倍。<br>未配置时，系统会自动推导出合适的中心点个数，建议由系统自动推导。 |
+| proxima.qc.builder.cluster_auto_tuning | Boolean | false | 指定是否开启中心点数目自适应 |
+| proxima.qc.builder.optimizer_class | String | HcBuilder | 针对中心点部分的优化器，用于提升分类时的精度，后续在线候选中心点部分的查询均基于此方法进行。比如此处配置了HcBuilder，在线部分候选中心点查询时会用HcSearcher来进行查询，目前该参数可选择HcBuilder、HnswBuilder、SsgBuilder和LinearBuilder等方法 |
+| proxima.qc.builder.optimizer_params | Map | - | optimize方法对应的构建和检索参数。<br>比如optimizer配置了Hnswbuilder，那么该处参数可配置为:<br>proxima.hnsw.builder.max_neighbor_count: 100,proxima.hnsw.searcher.max_scan_ratio: 0.1 |
+| proxima.qc.builder.quantizer_class | String | - | 配置量化器，默认不使用量化器。<br>可选有 Int8QuantizerConverter, HalfFloatConverter, DoubleBitConverter。一般配置量化器可提升性能，减少索引大小，召回视情况有所损失 |
+| proxima.qc.builder.quantize_by_centroid | Boolean | False | 使用proxima.qc.builder.quantizer_class时，是否按中心点进行量化。<br>目前仅支持 proxima.qc.builder.quantizer_class 为 Int8QuantizerConverter 的情况 |
+| proxima.qc.builder.store_original_features | Boolean | False | 是否保留原始特征。<br>使用proxima.qc.builder.quantizer_class 时，IndexProvider 获取的特征是量化后的，需要开始此选项，才能获取原始特征 |
+| proxima.qc.builder.train_sample_ratio | Float | 1 | 每个segment聚类文档的比例，取train_sample_ratio比例的文档与train_sample_count取最大值为聚类的文档数 |
+
+#### qc索引search_index_params参数
+| **参数名** | **类型** | **默认值** | **说明** |
+| --- | --- | --- | --- |
+| proxima.qc.searcher.scan_ratio | Float | 0.01 | 用于计算max_scan_num数量，总doc数量\*scan_ratio |
+| proxima.qc.searcher.optimizer_params | Map | - | 指定Build时指定的optimizer对应的在线检索参数，比如离线构建时的optimizer指定为HnswBuilder，那么此处可指定HnswSearcher对应的检索参数：proxima.hnsw.searcher.max_scan_ratio: 0.1 |
+| proxima.qc.searcher.brute_force_threshold | Integer | 1000 | 如果总doc数少于此值，则走线性检索 |
+
