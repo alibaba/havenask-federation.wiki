@@ -29,7 +29,7 @@ dense_vector支持以下参数：
 | --- | --- | --- | --- | --- | --- |
 | type | 是 | String | | 向量索引type设置为dense_vector | 
 | dims | 是 | Integer | | 向量的维度 | dimension |
-| similarity | 否 | String | l2_norm | 向量相似度参数，支持l2_norm（欧式距离）、dot_product（内积） | distance_type |
+| similarity | 否 | String | l2_norm | 向量相似度参数。<br>支持l2_norm（欧式距离）、dot_product（内积）,默认为l2_norm | distance_type |
 | index_options | 否 | Map | | 向量索引的自定义参数 | 
 
 #### Valid values for similarity
