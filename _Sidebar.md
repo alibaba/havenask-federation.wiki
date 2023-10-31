@@ -11,6 +11,4 @@
 * [Fed对havenask向量索引的支持](https://github.com/alibaba/havenask-federation/wiki/Fed%E5%AF%B9havenask%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95%E7%9A%84%E6%94%AF%E6%8C%81)
 * Release notes：
     * [v0.4.0](https://github.com/alibaba/havenask-federation/wiki/v0.4.0-release-notes)
-
-
-
+    * [v0.5.0](https://github.com/alibaba/havenask-federation/wiki/v0.5.0-release-notes)
