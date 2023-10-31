@@ -8,7 +8,7 @@
 * [Havenask索引支持的Mapping字段类型](https://github.com/alibaba/havenask-federation/wiki/Havenask%E7%B4%A2%E5%BC%95%E6%94%AF%E6%8C%81%E7%9A%84Mapping%E5%AD%97%E6%AE%B5%E7%B1%BB%E5%9E%8B)
 * [通过reindex功能，将ES数据导入Havenask](https://github.com/alibaba/havenask-federation/wiki/%E9%80%9A%E8%BF%87reindex%E5%8A%9F%E8%83%BD%EF%BC%8C%E5%B0%86ES%E6%95%B0%E6%8D%AE%E5%AF%BC%E5%85%A5Havenask)
 * [如何参与havenask社区贡献](https://github.com/alibaba/havenask-federation/wiki/%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8Ehavenask%E7%A4%BE%E5%8C%BA%E8%B4%A1%E7%8C%AE)
-* [Fed对havenask v2版本向量索引的支持](https://github.com/alibaba/havenask-federation/wiki/Fed%E5%AF%B9havenask-v2%E7%89%88%E6%9C%AC%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95%E7%9A%84%E6%94%AF%E6%8C%81_)
+* [Fed对havenask向量索引的支持](https://github.com/alibaba/havenask-federation/wiki/Fed%E5%AF%B9havenask%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95%E7%9A%84%E6%94%AF%E6%8C%81)
 * Release notes：
     * [v0.4.0](https://github.com/alibaba/havenask-federation/wiki/v0.4.0-release-notes)
 
