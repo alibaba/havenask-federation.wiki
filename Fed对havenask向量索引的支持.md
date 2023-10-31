@@ -1,25 +1,65 @@
 ## 简介
 havenask向量索引功能介绍文档：[向量索引](https://github.com/alibaba/havenask/wiki/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95)
 
-fed的向量字段类型使用兼容ES的方式，ES向量字段类型使用参见：
+fed的向量字段类型使用兼容ES的方式
+* 向量字段类型使用参见：
 [https://www.elastic.co/guide/en/elasticsearch/reference/current/dense-vector.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/dense-vector.html)
+* 向量查询使用参见：[https://www.elastic.co/guide/en/elasticsearch/reference/current/knn-search.html](https://www.elastic.co/guide/en/elasticsearch/reference/current/knn-search.html)
 
 ### 使用示例：
 ```
-PUT vector_index
+# 创建索引
+PUT image_index
 {
   "settings": {
-    "index.engine": "havenask"
+    "index.engine": "havenask",
+    "number_of_replicas": 0
   },
   "mappings": {
     "properties": {
-      "vector_field": {
+      "image-vector": {
         "type": "dense_vector",
-        "dims": 2
+        "dims": 3,
+        "index": true,
+        "similarity": "l2_norm"
+      },
+      "title-vector": {
+        "type": "dense_vector",
+        "dims": 5,
+        "index": true,
+        "similarity": "l2_norm"
+      },
+      "title": {
+        "type": "text"
+      },
+      "file-type": {
+        "type": "keyword"
       }
     }
   }
 }
+
+#写入数据
+POST image_index/_bulk?refresh=true
+{ "index": { "_id": "1" } }
+{ "image-vector": [1, 5, -20], "title-vector": [12, 50, -10, 0, 1], "title": "moose family", "file-type": "jpg" }
+{ "index": { "_id": "2" } }
+{ "image-vector": [42, 8, -15], "title-vector": [25, 1, 4, -12, 2], "title": "alpine lake", "file-type": "png" }
+{ "index": { "_id": "3" } }
+{ "image-vector": [15, 11, 23], "title-vector": [1, 5, 25, 50, 20], "title": "full moon", "file-type": "jpg" }
+
+#查询数据
+POST image_index/_search
+{
+  "knn": {
+    "field": "image-vector",
+    "query_vector": [-5, 9, -12],
+    "k": 10,
+    "num_candidates": 100
+  },
+  "fields": [ "title", "file-type" ]
+}
+
 ```
 但是ES只支持hnsw算法，havenask支持更多能力，所以在兼容ES配置字段的情况下，fed扩展了更多字段来支持havenask向量索引的完整能力。
 
