@@ -55,7 +55,7 @@ POST image_index/_search
     "k": 10,
     "num_candidates": 100
   },
-  "fields": [ "title", "file-type" ]
+  "fields": [ "title", "file_type" ]
 }
 
 ```
