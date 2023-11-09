@@ -18,12 +18,12 @@ PUT image_index
   "mappings": {
     "properties": {
       "image_vector": {
-        "type": "dense_vector",
+        "type": "vector",
         "dims": 3,
         "similarity": "l2_norm"
       },
       "title_vector": {
-        "type": "dense_vector",
+        "type": "vector",
         "dims": 5,
         "similarity": "l2_norm"
       },
@@ -62,11 +62,11 @@ POST image_index/_search
 但是ES只支持hnsw算法，havenask支持更多能力，所以在兼容ES配置字段的情况下，fed扩展了更多字段来支持havenask向量索引的完整能力。
 
 ### 参数说明：
-dense_vector支持以下参数：
+vector支持以下参数：
 
 | 参数名称 | 是否必须 | 字段类型 | 默认值 | 参数说明 | havenask对应字段 |
 | --- | --- | --- | --- | --- | --- |
-| type | 是 | String | | 向量索引type设置为dense_vector | 
+| type | 是 | String | | 向量索引type设置为vector | 
 | dims | 是 | Integer | | 向量的维度 | dimension |
 | similarity | 否 | String | l2_norm | 向量相似度参数。<br>支持l2_norm（欧式距离）、dot_product（内积）,默认为l2_norm | distance_type |
 | index_options | 否 | Map | | 向量索引的自定义参数<br>不配置index_options参数时，默认使用hnsw算法| 
@@ -97,7 +97,7 @@ PUT vector_index
   "mappings": {
     "properties": {
       "vector_field": {
-        "type": "dense_vector",
+        "type": "vector",
         "dims": 128,
         "index_options":{
           "type":"qc",
@@ -135,7 +135,7 @@ PUT vector_index
 - FP32
 ```json
 "vector_field": {
-  "type": "dense_vector",
+  "type": "vector",
   "dims": 128,
   "similarity":"dot_product",
   "index_options":{
@@ -154,7 +154,7 @@ PUT vector_index
 - INT8量化
 ```json
 "vector_field": {
-  "type": "dense_vector",
+  "type": "vector",
   "dims": 128,
   "similarity":"dot_product",
   "index_options":{
