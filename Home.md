@@ -13,7 +13,7 @@ Havenask-federation承担三种角色：master、data、coordinate，其中data�
 
 ## 分布式架构
 
-![image](https://github.com/alibaba/havenask-federation/assets/5070449/4e882155-0509-4351-bfe8-9468073ad7e9)
+![image](https://github.com/alibaba/havenask-federation/assets/5070449/b697cb66-79ec-4746-85fe-fcba77ce1449)
 
 ## 单机架构
 
