@@ -9,7 +9,7 @@
 
 # Havenask-federation架构
 
-Havenask-federation承担三种角色：master、data、coordinate，其中data角色负责管理Havenask的Searcher\Qrs进程，Havenask-federation进程可以同时承担master、data、coordinate角色。
+Havenask-federation承担三种角色：master、data、coordinate，其中data角色负责管理Havenask的Searcher进程，coordinate角色负责管理Havenask的Qrs进程，Havenask-federation单个进程可以同时承担master、data、coordinate角色。
 
 ## 分布式架构
 
