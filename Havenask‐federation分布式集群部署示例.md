@@ -235,4 +235,4 @@ sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.
 之后的流程同[快速开始](https://github.com/alibaba/havenask-federation/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)，本文略。
 
 ## 更多的分布式使用方式
-可以使用k8s来自动部署、扩展与管理fed。
+可以参考Elasticsearch的部署方式部署Havenask-federation
