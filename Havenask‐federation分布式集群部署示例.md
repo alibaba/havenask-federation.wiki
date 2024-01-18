@@ -1,9 +1,9 @@
 目前havenask-federation（简称fed）的1.0.0版本支持了完整的分布式功能。<br>
-本文档介绍简单体验fed分布式功能的流程。<br>
+本文档介绍简单使用fed分布式功能的流程。<br>
 在阅读本文档前，建议先阅读我们的[快速开始](https://github.com/alibaba/havenask-federation/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)，对fed的使用有一个基本的了解。<br>
 fed的快速开始中介绍了单机版的使用方式，本文介绍fed的分布式使用方式。<br>
-## 单节点体验分布式功能
-本章节介绍单节点（单机器）模拟多节点来体验fed分布式功能，<br>
+## 单节点使用分布式功能
+本章节介绍单节点（单机器）模拟多节点来使用fed分布式功能，<br>
 在单节点上使用分布式功能，我们需要创建多个容器来模拟多节点并进行一些配置。<br>
 本章节创建三个容器来模拟多节点的情况，其中一个为 ingest node（qrs），两个为 data node（searcher）。<br>
 ### 启动容器
@@ -109,8 +109,8 @@ sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.
 ### 访问fed
 之后的流程同[快速开始](https://github.com/alibaba/havenask-federation/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)，本文略。
 
-## 多节点体验分布式功能
-本章节介绍使用多节点来体验fed分布式功能，<br>
+## 多节点使用分布式功能
+本章节介绍通过多节点来使用fed分布式功能，<br>
 本章节使用三个节点（下面称为node0， node1， node2）来建立fed集群，其中一个为 ingest node（qrs），两个为 data node（searcher）。<br>
 ### node0的配置与启动
 #### 创建容器
@@ -235,4 +235,4 @@ sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.
 之后的流程同[快速开始](https://github.com/alibaba/havenask-federation/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)，本文略。
 
 ## 更多的分布式使用方式
-可以参考Elasticsearch的部署方式部署Havenask-federation
+可以参考Elasticsearch的部署方式部署Havenask-federation。
