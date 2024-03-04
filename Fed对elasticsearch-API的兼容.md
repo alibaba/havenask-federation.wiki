@@ -223,8 +223,6 @@ havenas目前已经支持search API，支持了部分DSL。
 
 havenask索引支持全部cat接口：[https://www.elastic.co/guide/en/elasticsearch/reference/7.10/cat.html](https://www.elastic.co/guide/en/elasticsearch/reference/7.10/cat.html)。
 
-不过文档数量、存储容量等信息暂时无法获取。比如常用的\_cat/indices接口，返回的havenask索引文档数量、存储容量为0。
-
 ### Ingest API
 
 支持：
