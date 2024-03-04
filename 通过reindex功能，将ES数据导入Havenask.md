@@ -2,7 +2,7 @@
 
 在fed创建的havenask索引，可以支持index、bulk接口。reindex功能获取源端数据后，使用bulk接口将数据写入目标索引，所以可以通过redinex功能将ES的数据导入Havenask。
 
-由于目前Havenask不支持scroll接口，所以无法将Havenask数据导入ES，只支持单项的的从ES导入Havenask。
+由于目前Havenask不支持scroll接口，所以无法将Havenask数据导入ES，只支持单向的从ES导入Havenask。
 
 # 功能介绍
 
