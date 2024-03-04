@@ -1,8 +1,8 @@
-# Havenask sql API介绍
+# Havenask SQL API介绍
 
 # API介绍
 
-fed支持将sql转发到Havenask qrs，API示例如下：
+fed支持将SQL直接转发到Havenask的计算进程Qrs，API示例如下：
 
     GET /_havenask/sql?query=select * from test
     
@@ -56,14 +56,14 @@ API默认是string的返回格式，如果要使用其他返回格式，则加�
 
 具体格式内容说明，请参见：[查询结果解析](https://github.com/alibaba/havenask/wiki/%E6%9F%A5%E8%AF%A2%E7%BB%93%E6%9E%9C%E8%A7%A3%E6%9E%90)
 
-# sql语法
-Havenask sql语法具体功能请参见：[SQL语法](https://github.com/alibaba/havenask/wiki/SQL%E8%AF%AD%E6%B3%95)
+# SQL语法
+Havenask SQL语法具体功能请参见：[SQL语法](https://havenask.net/#/doc/v1-1-0/sql/query_grammar/sql_grammar/select)
 
 # 自定义函数
-Havenask sql在检索过程中支持 UDF 和 UDAF 两种类型的自定义函数，具体功能请参见：[UDF](https://github.com/alibaba/havenask/wiki/UDF) 和 [UDAF](https://github.com/alibaba/havenask/wiki/UDAF)
+Havenask SQL在检索过程中支持 UDF 、 UDAF 、TVF 三种类型的自定义函数，具体功能请参见：[UDF](https://havenask.net/#/doc/v1-1-0/sql/query_grammar/custom_function/udf/intro) 、 [UDAF](https://havenask.net/#/doc/v1-1-0/sql/query_grammar/custom_function/udaf/intro) 、[《TVF》](https://havenask.net/#/doc/v1-1-0/sql/query_grammar/custom_function/tvf/buildin_tvf)
 
 # 注意事项
-* havenask sql如果需要查询明细数据，则索引名称要带上_summary_后缀，并带上_id过滤条件查询，示例如下：
+* havenask SQL如果需要查询明细数据，则索引名称要带上_summary_后缀，并带上_id过滤条件查询，示例如下：
 ```
 GET /_havenask/sql?query=select * from test_summary_ where _id = 'xxx'
 GET /_havenask/sql?query=select * from test_summary_ where _id in ('xxx', 'xxx')
