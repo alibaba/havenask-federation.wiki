@@ -1,8 +1,8 @@
 # 功能说明
 
-在fed创建的实时模式索引，可以支持index、bulk接口。reindex功能获取源端数据后，使用bulk接口将数据写入目标索引，所以可以通过redinex功能将ES的数据导入Havenask。
+在fed创建的havenask索引，可以支持index、bulk接口。reindex功能获取源端数据后，使用bulk接口将数据写入目标索引，所以可以通过redinex功能将ES的数据导入Havenask。
 
-由于目前Havenask不支持search、scroll接口，所以无法将Havenask数据导入ES，只支持单项的的从ES导入Havenask。
+由于目前Havenask不支持scroll接口，所以无法将Havenask数据导入ES，只支持单项的的从ES导入Havenask。
 
 # 功能介绍
 
@@ -36,10 +36,7 @@
     PUT test_ha3
     {
         "settings": {
-            "index.engine": "havenask",
-            "index.havenask.realtime.enable" : true,
-            "index.havenask.realtime.topic_name" : "xxx",
-            "index.havenask.realtime.bootstrap.servers" : "xxx:9092"
+            "index.engine": "havenask"
         },
         "mappings": {
             "properties": {
@@ -49,8 +46,6 @@
             }
         }
     }
-
-此时需要准备好kafka环境，以及一个新的topic（如果topic有数据，test\_ha3会先加载这些数据，导致test\_ha3和test\_es数据不一致，如果其他索引也配置了相同的topic，则其他索引也会写入test\_es的数据）
 
 然后执行reindex命令：
 
@@ -64,7 +59,7 @@
       }
     }
 
-命令执行完成后，通过sql接口可以看到test\_ha3导入了这4条记录：
+命令执行完成后，通过SQL接口可以看到test\_ha3导入了这4条记录：
 
     GET /_havenask/sql?query=select * from test_ha3
     
