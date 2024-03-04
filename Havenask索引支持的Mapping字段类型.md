@@ -19,7 +19,7 @@
 |  text  |  TEXT  |  文本类型，全文检索字段  |
 |  object  |   |  默认会将字段打平，并将“.”替换成"\_"  |
 
-havenask字段详细说明可参见：[字段类型介绍](https://github.com/alibaba/havenask/blob/main/docs/havenask_docs/%E5%BC%95%E6%93%8E%E5%86%85%E7%BD%AE%E5%AD%97%E6%AE%B5%E7%B1%BB%E5%9E%8B.md)
+havenask字段详细说明可参见：[字段类型介绍](https://havenask.net/#/doc/v1-1-0/sql/indexes/fieldmapping)
 
 # 示例
 
@@ -76,3 +76,7 @@ havenask字段详细说明可参见：[字段类型介绍](https://github.com/al
       "short": "100",
       "text": "text"
     }
+
+# 说明
+
+如果有mapping中不支持的havenask字段类型，Fed支持使用havenask的schema语法创建索引的高级用法，具体可以参见：[《Fed对用户自定义havenask引擎配置的支持》](https://github.com/alibaba/havenask-federation/wiki/Fed%E5%AF%B9%E7%94%A8%E6%88%B7%E8%87%AA%E5%AE%9A%E4%B9%89havenask%E5%BC%95%E6%93%8E%E9%85%8D%E7%BD%AE%E7%9A%84%E6%94%AF%E6%8C%81)
