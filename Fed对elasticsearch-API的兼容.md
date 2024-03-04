@@ -37,9 +37,9 @@ havenask索引目前能支持的elasticsearch API如下：
 
 ### Search相关API
 
-havenas目前已经支持search api，支持了部分DSL。
+havenas目前已经支持search API，支持了部分DSL。
 
-另外访问havenask索引数据，可使用Havenask sql API，具体见： [Havenask sql API介绍](https://github.com/alibaba/havenask-federation/wiki/havenask-sql-API%E4%BB%8B%E7%BB%8D)
+另外访问havenask索引数据，可使用Havenask SQL API，具体见： [Havenask SQL API介绍](https://github.com/alibaba/havenask-federation/wiki/havenask-sql-API%E4%BB%8B%E7%BB%8D)
 
 ### Index相关API
 
