@@ -1,5 +1,3 @@
-# Havenask SQL API介绍
-
 # API介绍
 
 fed支持将SQL直接转发到Havenask的计算进程Qrs，API示例如下：
