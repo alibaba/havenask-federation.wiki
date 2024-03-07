@@ -27,10 +27,5 @@ Havenask-federation承担三种角色：master、data、coordinate，其中data�
 
 ![image](https://github.com/alibaba/havenask-federation/assets/5070449/3e0f9062-924a-437c-9f9d-8a785234179c)
 
-# Havenask-federation资料
-* [快速开始](https://github.com/alibaba/havenask-federation/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
-* [使用Elasticsearch SDK访问Havenask](https://github.com/alibaba/havenask-federation/wiki/%E4%BD%BF%E7%94%A8Elasticsearch%C2%A0SDK%E8%AE%BF%E9%97%AEHavenask)
-* [Fed对elasticsearch API的兼容](https://github.com/alibaba/havenask-federation/wiki/Fed%E5%AF%B9elasticsearch-API%E7%9A%84%E5%85%BC%E5%AE%B9)
-* [Havenask SQL API介绍](https://github.com/alibaba/havenask-federation/wiki/havenask-sql-API%E4%BB%8B%E7%BB%8D)
-* [Havenask索引支持的Mapping字段类型](https://github.com/alibaba/havenask-federation/wiki/Havenask%E7%B4%A2%E5%BC%95%E6%94%AF%E6%8C%81%E7%9A%84Mapping%E5%AD%97%E6%AE%B5%E7%B1%BB%E5%9E%8B)
-* [Fed对havenask向量索引的支持](https://github.com/alibaba/havenask-federation/wiki/Fed%E5%AF%B9havenask%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95%E7%9A%84%E6%94%AF%E6%8C%81)
+# 使用Havenask-federation
+请从[快速开始](https://github.com/alibaba/havenask-federation/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)体验Havenask-federation的功能。
