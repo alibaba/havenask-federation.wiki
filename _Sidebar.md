@@ -10,11 +10,11 @@
     * [Fed对用户自定义havenask引擎配置的支持](https://github.com/alibaba/havenask-federation/wiki/Fed%E5%AF%B9%E7%94%A8%E6%88%B7%E8%87%AA%E5%AE%9A%E4%B9%89havenask%E5%BC%95%E6%93%8E%E9%85%8D%E7%BD%AE%E7%9A%84%E6%94%AF%E6%8C%81)
     * [Havenask索引支持的Mapping字段类型](https://github.com/alibaba/havenask-federation/wiki/Havenask%E7%B4%A2%E5%BC%95%E6%94%AF%E6%8C%81%E7%9A%84Mapping%E5%AD%97%E6%AE%B5%E7%B1%BB%E5%9E%8B)
     * [Fed相关配置介绍](https://github.com/alibaba/havenask-federation/wiki/Fed%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE%E4%BB%8B%E7%BB%8D)
-    * [多表join功能介绍](https://github.com/alibaba/havenask-federation/wiki/%E5%A4%9A%E8%A1%A8join%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D)
 * 开发指南
     * [使用Elasticsearch SDK访问Havenask](https://github.com/alibaba/havenask-federation/wiki/%E4%BD%BF%E7%94%A8Elasticsearch%C2%A0SDK%E8%AE%BF%E9%97%AEHavenask)
 * 最佳实践
     * [通过reindex功能，将ES数据导入Havenask](https://github.com/alibaba/havenask-federation/wiki/%E9%80%9A%E8%BF%87reindex%E5%8A%9F%E8%83%BD%EF%BC%8C%E5%B0%86ES%E6%95%B0%E6%8D%AE%E5%AF%BC%E5%85%A5Havenask)
+    * [使用Havenask SQL的join功能进行多表关联查询](https://github.com/alibaba/havenask-federation/wiki/%E4%BD%BF%E7%94%A8Havenask%20SQL%E7%9A%84join%E5%8A%9F%E8%83%BD%E8%BF%9B%E8%A1%8C%E5%A4%9A%E8%A1%A8%E5%85%B3%E8%81%94%E6%9F%A5%E8%AF%A2)
 * 社区和贡献
     * [如何参与havenask社区贡献](https://github.com/alibaba/havenask-federation/wiki/%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8Ehavenask%E7%A4%BE%E5%8C%BA%E8%B4%A1%E7%8C%AE)
 * Release notes：
