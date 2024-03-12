@@ -35,6 +35,8 @@ sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.
     havenask.engine.enabled: true
     node.store.allow_mmap: false
     cluster.initial_master_nodes: ["node0"]
+    http.max_initial_line_length: 100mb
+    bootstrap.system_call_filter: false
     ```
     `node.name`:定义当前节点名为node0，<br>
     `node.roles`:定义了当前节点的roles为master以及ingest，<br>
@@ -68,6 +70,8 @@ sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.
     havenask.engine.enabled: true
     node.store.allow_mmap: false
     cluster.initial_master_nodes: ["node0"]
+    http.max_initial_line_length: 100mb
+    bootstrap.system_call_filter: false
     ```
     `node.name`:定义当前节点名为node1，<br>
     `node.roles`:定义了当前节点的roles为data，<br>
@@ -95,6 +99,8 @@ sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.
     node.attr.havenask.searcher.http.port: 39201
     node.attr.havenask.searcher.tcp.port: 39301
     node.attr.havenask.searcher.grpc.port: 39401
+    http.max_initial_line_length: 100mb
+    bootstrap.system_call_filter: false
     ```
     `node.name`:定义当前节点名为node2，<br>
     `node.roles`:定义了当前节点的roles为data，<br>
@@ -137,6 +143,8 @@ sh create_container.sh node0 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.
     havenask.engine.enabled: true
     node.store.allow_mmap: false
     cluster.initial_master_nodes: ["node0"]
+    http.max_initial_line_length: 100mb
+    bootstrap.system_call_filter: false
     ```
     `node.name`：定义当前节点名为node0，<br>
     `node.roles`：定义了当前节点的roles为master以及ingest，<br>
@@ -182,6 +190,8 @@ sh create_container.sh node1 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.
     havenask.engine.enabled: true
     node.store.allow_mmap: false
     cluster.initial_master_nodes: ["node0"]
+    http.max_initial_line_length: 100mb
+    bootstrap.system_call_filter: false
     ```
     `node.name`：定义当前节点名为node1，<br>
     `node.roles`：定义了当前节点的roles为data，<br>
@@ -219,6 +229,8 @@ sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.
     havenask.engine.enabled: true
     node.store.allow_mmap: false
     cluster.initial_master_nodes: ["node0"]
+    http.max_initial_line_length: 100mb
+    bootstrap.system_call_filter: false
     ```
     `node.name`：定义当前节点名为node2，<br>
     `node.roles`：定义了当前节点的roles为data，<br>
