@@ -3,7 +3,7 @@
 * [项目介绍](https://github.com/alibaba/havenask-federation/wiki)
 * [快速开始](https://github.com/alibaba/havenask-federation/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
 * 使用介绍
-    * [Fed分布式集群部署示例](https://github.com/alibaba/havenask-federation/wiki/Fed%E5%88%86%E5%B8%83%E5%BC%8F%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2%E7%A4%BA%E4%BE%8B)
+    * [Havenask‐federation分布式集群部署示例](https://github.com/alibaba/havenask-federation/wiki/Havenask%E2%80%90federation%E5%88%86%E5%B8%83%E5%BC%8F%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2%E7%A4%BA%E4%BE%8B)
     * [Fed对elasticsearch API的兼容](https://github.com/alibaba/havenask-federation/wiki/Fed%E5%AF%B9elasticsearch-API%E7%9A%84%E5%85%BC%E5%AE%B9)
     * [Havenask SQL API介绍](https://github.com/alibaba/havenask-federation/wiki/havenask-sql-API%E4%BB%8B%E7%BB%8D)
     * [Fed对havenask向量索引的支持](https://github.com/alibaba/havenask-federation/wiki/Fed%E5%AF%B9havenask%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95%E7%9A%84%E6%94%AF%E6%8C%81)
