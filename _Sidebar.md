@@ -15,6 +15,7 @@
 * 最佳实践
     * [通过reindex功能，将ES数据导入Havenask](https://github.com/alibaba/havenask-federation/wiki/%E9%80%9A%E8%BF%87reindex%E5%8A%9F%E8%83%BD%EF%BC%8C%E5%B0%86ES%E6%95%B0%E6%8D%AE%E5%AF%BC%E5%85%A5Havenask)
     * [使用Havenask SQL的join功能进行多表关联查询](https://github.com/alibaba/havenask-federation/wiki/%E4%BD%BF%E7%94%A8Havenask%20SQL%E7%9A%84join%E5%8A%9F%E8%83%BD%E8%BF%9B%E8%A1%8C%E5%A4%9A%E8%A1%A8%E5%85%B3%E8%81%94%E6%9F%A5%E8%AF%A2)
+    * [使用jieba分析器进行中文分词](https://github.com/alibaba/havenask-federation/wiki/%E4%BD%BF%E7%94%A8jieba%E5%88%86%E6%9E%90%E5%99%A8%E8%BF%9B%E8%A1%8C%E4%B8%AD%E6%96%87%E5%88%86%E8%AF%8D)
 * 社区和贡献
     * [如何参与havenask社区贡献](https://github.com/alibaba/havenask-federation/wiki/%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8Ehavenask%E7%A4%BE%E5%8C%BA%E8%B4%A1%E7%8C%AE)
 * Release notes：
