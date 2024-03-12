@@ -1,5 +1,3 @@
-# havenask-federation相关配置介绍
-
 # havenask-federation集群级别配置
 
 参考[快速开始](https://github.com/alibaba/havenask-federation/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)拉起集群、进入容器后，可以进行fed的集群配置。
