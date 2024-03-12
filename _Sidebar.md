@@ -9,7 +9,7 @@
     * [Fed对havenask向量索引的支持](https://github.com/alibaba/havenask-federation/wiki/Fed%E5%AF%B9havenask%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95%E7%9A%84%E6%94%AF%E6%8C%81)
     * [Fed对用户自定义havenask引擎配置的支持](https://github.com/alibaba/havenask-federation/wiki/Fed%E5%AF%B9%E7%94%A8%E6%88%B7%E8%87%AA%E5%AE%9A%E4%B9%89havenask%E5%BC%95%E6%93%8E%E9%85%8D%E7%BD%AE%E7%9A%84%E6%94%AF%E6%8C%81)
     * [Havenask索引支持的Mapping字段类型](https://github.com/alibaba/havenask-federation/wiki/Havenask%E7%B4%A2%E5%BC%95%E6%94%AF%E6%8C%81%E7%9A%84Mapping%E5%AD%97%E6%AE%B5%E7%B1%BB%E5%9E%8B)
-    * [Fed相关配置介绍](https://github.com/alibaba/havenask-federation/wiki/havenask%E2%80%90federation%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE%E4%BB%8B%E7%BB%8D)
+    * [Fed相关配置介绍](https://github.com/alibaba/havenask-federation/wiki/Fed%E7%9B%B8%E5%85%B3%E9%85%8D%E7%BD%AE%E4%BB%8B%E7%BB%8D)
     * [Fed的join功能](https://github.com/alibaba/havenask-federation/wiki/Fed%E7%9A%84join%E5%8A%9F%E8%83%BD)
 * 开发指南
     * [使用Elasticsearch SDK访问Havenask](https://github.com/alibaba/havenask-federation/wiki/%E4%BD%BF%E7%94%A8Elasticsearch%C2%A0SDK%E8%AE%BF%E9%97%AEHavenask)
