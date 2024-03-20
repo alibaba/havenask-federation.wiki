@@ -57,11 +57,70 @@ POST image_index/_search
   },
   "fields": [ "title", "file_type" ]
 }
-
 ```
-但是ES只支持hnsw算法，havenask支持更多能力，所以在兼容ES配置字段的情况下，fed扩展了更多字段来支持havenask向量索引的完整能力。
+
+### 带过滤条件的向量索引
+引入过滤条件的目的是为了支持按照过滤条件进行向量检索，比如一个图片有不同的类别，如果不指定过滤条件构建向量索引，只是对检索出来的向量进行过滤很可能会出现无结果的情况。查询时需要指定待检索的过滤条件。
+
+如果想要使用带过滤条件的向量索引，只需要为category参数配置想要指定的过滤条件字段即可。
+#### 使用示例
+```
+# 创建索引
+PUT image_index_category
+{
+  "settings": {
+    "index.engine": "havenask",
+    "number_of_replicas": 0
+  },
+  "mappings": {
+    "properties": {
+      "image_vector": {
+        "type": "vector",
+        "dims": 3,
+        "similarity": "l2_norm",
+        "category": "file_type"
+      },
+      "title_vector": {
+        "type": "vector",
+        "dims": 5,
+        "similarity": "l2_norm"
+      },
+      "title": {
+        "type": "text"
+      },
+      "file_type": {
+        "type": "keyword"
+      }
+    }
+  }
+}
+
+# 写入数据
+POST image_index_category/_bulk
+{ "index": { "_id": "1" } }
+{ "image_vector": [1, 5, -20], "title_vector": [12, 50, -10, 0, 1], "title": "moose family", "file_type": "jpg"}
+{ "index": { "_id": "2" } }
+{ "image_vector": [42, 8, -15], "title_vector": [25, 1, 4, -12, 2], "title": "alpine lake", "file_type": "png" }
+{ "index": { "_id": "3" } }
+{ "image_vector": [15, 11, 23], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "BMP" }
+
+# 查询数据
+# 目前仅支持使用sql查询
+# 注：带过滤条件的情况下，参数值中需要指定过滤条件的值以及要查询的向量，过滤条件和向量之间使用'#'分隔(query中需要对查询语句做URLEncode)，多个过滤条件之间使用逗号分隔，多个向量之间以分号分隔。
+
+# 单个过滤条件的查询语句，查询file_type为jpg的向量
+# GET /_havenask/sql?query=select _id, file_type, ((1/(1+vector_score('image_vector')))) as _score from `image_index_category` where MATCHINDEX('image_vector', 'jpg#-5.0,9.0,-12.0&n=10') order by _score desc limit 10 offset 0
+# (查询语句需做URLEncode)
+GET /_havenask/sql?query=select%20_id%2C%20file_type%2C%20((1%2F(1%2Bvector_score('image_vector'))))%20as%20_score%20from%20%60image_index_category%60%20where%20MATCHINDEX('image_vector'%2C%20'jpg%23-5.0%2C9.0%2C-12.0%26n%3D10')%20order%20by%20_score%20desc%20limit%2010%20offset%200
+
+# 多个过滤条件的查询语句，同时查询file_type为jpg和png的向量
+# GET /_havenask/sql?query=select _id, file_type, ((1/(1+vector_score('image_vector')))) as _score from `image_index_category` where MATCHINDEX('image_vector', 'jpg,png#-5.0,9.0,-12.0&n=10') order by _score desc limit 10 offset 0
+# (查询语句需做URLEncode)
+GET /_havenask/sql?query=select%20_id%2C%20file_type%2C%20((1%2F(1%2Bvector_score('image_vector'))))%20as%20_score%20from%20%60image_index_category%60%20where%20MATCHINDEX('image_vector'%2C%20'jpg%2Cpng%23-5.0%2C9.0%2C-12.0%26n%3D10')%20order%20by%20_score%20desc%20limit%2010%20offset%200
+```
 
 ### 参数说明：
+ES只支持hnsw算法，而havenask支持更多能力，所以在兼容ES配置字段的情况下，fed扩展了更多字段来支持havenask向量索引的完整能力。
 vector支持以下参数：
 
 | 参数名称 | 是否必须 | 字段类型 | 默认值 | 参数说明 | havenask对应字段 |
@@ -69,6 +128,7 @@ vector支持以下参数：
 | type | 是 | String | | 向量索引type设置为vector | 
 | dims | 是 | Integer | | 向量的维度 | dimension |
 | similarity | 否 | String | l2_norm | 向量相似度参数。<br>支持l2_norm（欧式距离）、dot_product（内积）,默认为l2_norm | distance_type |
+| category | 否 | String | | 向量的过滤条件，不配置则默认为不带过滤条件的向量。配置的过滤条件必须是mapping中定义的字段。 |  |
 | index_options | 否 | Map | | 向量索引的自定义参数<br>不配置index_options参数时，默认使用hnsw算法| 
 
 #### Valid values for similarity
