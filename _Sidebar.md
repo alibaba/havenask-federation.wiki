@@ -18,6 +18,7 @@
     * [使用jieba分析器进行中文分词](https://github.com/alibaba/havenask-federation/wiki/%E4%BD%BF%E7%94%A8jieba%E5%88%86%E6%9E%90%E5%99%A8%E8%BF%9B%E8%A1%8C%E4%B8%AD%E6%96%87%E5%88%86%E8%AF%8D)
 * 社区和贡献
     * [如何参与havenask社区贡献](https://github.com/alibaba/havenask-federation/wiki/%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8Ehavenask%E7%A4%BE%E5%8C%BA%E8%B4%A1%E7%8C%AE)
+    * [Fed编译、开发指南](https://github.com/alibaba/havenask-federation/wiki/Fed%E7%BC%96%E8%AF%91%E3%80%81%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97)
 * Release notes：
     * [v1.1.0](https://github.com/alibaba/havenask-federation/wiki/v1.1.0-release-notes)
     * [v1.0.0](https://github.com/alibaba/havenask-federation/wiki/v1.0.0-release-notes)
