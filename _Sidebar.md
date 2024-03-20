@@ -19,6 +19,7 @@
 * 社区和贡献
     * [如何参与havenask社区贡献](https://github.com/alibaba/havenask-federation/wiki/%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8Ehavenask%E7%A4%BE%E5%8C%BA%E8%B4%A1%E7%8C%AE)
 * Release notes：
+    * [v1.1.0](https://github.com/alibaba/havenask-federation/wiki/v1.1.0-release-notes)
     * [v1.0.0](https://github.com/alibaba/havenask-federation/wiki/v1.0.0-release-notes)
     * [v0.5.0](https://github.com/alibaba/havenask-federation/wiki/v0.5.0-release-notes)
     * [v0.4.0](https://github.com/alibaba/havenask-federation/wiki/v0.4.0-release-notes)
