@@ -128,7 +128,7 @@ vector支持以下参数：
 | type | 是 | String | | 向量索引type设置为vector | 
 | dims | 是 | Integer | | 向量的维度 | dimension |
 | similarity | 否 | String | l2_norm | 向量相似度参数。<br>支持l2_norm（欧式距离）、dot_product（内积）,默认为l2_norm | distance_type |
-| category | 否 | String | | 向量的过滤条件，不配置则默认为不带过滤条件的向量。配置的过滤条件必须是mapping中定义的字段。 |  |
+| category | 否 | String | | 向量的过滤条件，不配置则默认为不带过滤条件的向量。配置的过滤条件必须是mapping中定义的字段,且类型必须是keyword或者整型（long、integer、short、byte）。 |  |
 | index_options | 否 | Map | | 向量索引的自定义参数<br>不配置index_options参数时，默认使用hnsw算法| 
 
 #### Valid values for similarity
