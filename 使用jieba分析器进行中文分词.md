@@ -152,7 +152,7 @@ havenask内置了jieba分析器、简单分析器以及单字分析器，本文�
     }
     
     # 查询数据
-    GET singlews_test/_search
+    GET simple_test/_search
     {
       "query":{
         "match":{
