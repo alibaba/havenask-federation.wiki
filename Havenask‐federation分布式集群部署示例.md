@@ -1,4 +1,4 @@
-目前havenask-federation（简称fed）的1.0.0版本支持了完整的分布式功能。<br>
+havenask-federation（简称fed）自1.0.0版本开始支持完整的分布式功能。<br>
 本文档介绍简单使用fed分布式功能的流程。<br>
 在阅读本文档前，建议先阅读我们的[快速开始](https://github.com/alibaba/havenask-federation/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)，对fed的使用有一个基本的了解。<br>
 fed的快速开始中介绍了单机版的使用方式，本文介绍fed的分布式使用方式。<br>
@@ -13,9 +13,9 @@ fed的快速开始中介绍了单机版的使用方式，本文介绍fed的分�
 sh create_container.sh <CONTAINER_NAME> <IMAGE_NAME>
 
 #示例命令：
-sh create_container.sh node0 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.0.beta1
-sh create_container.sh node1 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.0.beta1
-sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.0.beta1
+sh create_container.sh node0 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.1.0
+sh create_container.sh node1 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.1.0
+sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.1.0
 ```
 ### 启动fed
 由于要在三个容器中进行操作，我们需要多个终端来进入不同的容器进行操作。
@@ -125,7 +125,7 @@ sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.
 sh create_container.sh <CONTAINER_NAME> <IMAGE_NAME>
 
 #示例命令：
-sh create_container.sh node0 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.0.beta1
+sh create_container.sh node0 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.1.0
 ```
 #### 进入容器
 首先对node0进行操作，本次示例中，node0的角色是master以及ingest<br>
@@ -172,7 +172,7 @@ sh create_container.sh node0 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.
 sh create_container.sh <CONTAINER_NAME> <IMAGE_NAME>
 
 #示例命令：
-sh create_container.sh node1 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.0.beta1
+sh create_container.sh node1 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.1.0
 ```
 #### 进入容器
 本次示例中，node1的角色是data<br>
@@ -211,7 +211,7 @@ sh create_container.sh node1 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.
 sh create_container.sh <CONTAINER_NAME> <IMAGE_NAME>
 
 #示例命令：
-sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.0.0.beta1
+sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.1.0
 ```
 #### 进入容器
 本次示例中，node2的角色是data<br>
