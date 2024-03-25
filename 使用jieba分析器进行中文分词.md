@@ -72,7 +72,7 @@ havenask内置了jieba分析器、简单分析器以及单字分析器，本文�
     {
       "settings": {
         "index.engine":"havenask",
-        "number_of_shards": 3, 
+        "number_of_shards": 1, 
         "number_of_replicas": 0
       },
       "mappings": {
