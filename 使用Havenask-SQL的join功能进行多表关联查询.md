@@ -250,7 +250,7 @@ where子句放在join前和join后可能会产生不同的结果。如果业务�
 
 查询请求如下:
 
-    GET _havenask/sql?query=select item.id as id, shop_id, name from item left join (select id, name from shop where name = 'shop2') shop on item.shop_id = shop_id
+    GET _havenask/sql?query=select item.id as id, shop_id, name from item left join (select id, name from shop where name = 'shop2') shop on item.shop_id = shop.id
 
 结果如下：
 ```
