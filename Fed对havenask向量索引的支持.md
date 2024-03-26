@@ -78,7 +78,13 @@ PUT image_index_category
         "type": "vector",
         "dims": 3,
         "similarity": "l2_norm",
-        "category": "file_type"
+        "category": "file_type",
+        "index_options": {
+          "type":"hnsw",
+          "rt_index_params":{
+            "proxima.oswg.streamer.segment_size":2048
+          }
+        }
       },
       "title_vector": {
         "type": "vector",
@@ -186,6 +192,7 @@ PUT vector_index
 | is_embedding_saved | 否 | Boolean | false | 是否保存原始向量,默认关闭。<br>如果开启INT8/FP16量化且开启实时检索，务必开启该选项，否则会导致批次增量构建失败 |
 | min_scan_doc_cnt | 否 | Integer | 10000 | 召回候选集的个数最小值,默认是10000。<br>和proxima.qc.searcher.scan_ratio的概念类似。两者都配置的情况下，取两者的最大值.<br>scan_ratio&min_scan_doc_cnt不是越大越好，太大的话，会极大影响性能&延迟。<br>一般而言, 若召回topk个向量，min_scan_doc_cnt的建议大小为max(10000, 100 * topk)，scan_ratio为max(10000, 100 * topk)/total_doc_cnt, 具体的还得结合数据规模、召回率以及性能等参数。<br>之所以存在两个类似参数，主要是由于实时以及多类目场景下的需求。一般用户只需要配置scan_ratio即可<br>proxima.qc.searcher.scan_ratio参数详情见qc索引search_index_params参数。
 | linear_build_threshold | 否 | Integer | 10000 | 线性构建的阈值，若文档数量低于该阈值，则会使用线性构建。<br>默认是10000，用线性构建可以保证召回结果无损, 但是若数据规模较大时，性能极差。 |
+| rt_index_params | 否 | Map | 无 | 实时索引参数，当enable_rt_build为true时生效，具体见下文rt_index_params参数。 |
 | build_index_params | 否 | Map | 无 | 索引构建参数，与index_options设置的type类型相关，具体见下文各索引的build_index_params参数。 |
 | search_index_params | 否 | Map | 无 | 索引检索参数，与index_options设置的type类型相关，具体见下文各索引的search_index_params参数。 |
 
@@ -232,6 +239,12 @@ PUT vector_index
   }
 }
 ```
+
+### 实时索引参数
+实时索引参数，当enable_rt_build为true时生效。
+| **参数名** | **类型** | **默认值** | **说明** |
+| --- | --- | --- | --- |
+| proxima.oswg.streamer.segment_size | Integer | 2 * 1024 * 1024(2Mb) | 当向量配置了带过滤字段时建议配置：{ "proxima.oswg.streamer.segment_size": 2048}，防止实时内存过大。 |
 
 ### hnsw索引
 HNSW是Hierarchical Navigable Small World的简称，是一种基于分层小世界图检索算法的向量索引。HNSW与QC相比，不需要经过多次调参即可获得比较好的召回率和查询性能。但是HNSW的索引大小要远大于Qc，内存的开销也远大于Qc。HNSW索引需要将type参数设置为hnsw。
