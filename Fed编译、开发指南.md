@@ -19,7 +19,7 @@ fed使用gradle进行编译。fed直接集成了gradlew，会自动下载对应�
 
     ./gradlew buildDockerImage -p distribution/docker
 
-编译完成会，会生成一个名为“havenask-fed:test”的镜像。
+编译完成后，会生成一个名为“havenask-fed:test”的镜像。
 
 # 运行
 
