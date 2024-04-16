@@ -1,6 +1,4 @@
-在havenask开发中，运行集测用例，需要连接远程的fed集群。
-
-如果fed本身的调试，需要频繁编译fed代码，那么每次都重新编译一个新的docker镜像话，效率会比较低。
+在havenask开发中，如果fed本身的调试，需要频繁编译fed代码，那么每次都重新编译一个新的docker镜像话，效率会比较低。
 
 以下介绍一种修改了fed代码后，能快速拉起fed的开发模式，并且支持运行internalClusterTest进行测试。
 ## 使用方式
@@ -77,9 +75,11 @@ fed的镜像中有havenask的runtime环境，因此可以在这个环境下进�
     # e.g. 测试SearchIT的testSearch方法
     ./gradlew :modules:havenask-engine:internalClusterTest --tests SearchIT.testSearch -Dtests.output=true -Dtests.internal.enable=true
 ```
-*   远程调试：  
-    现在可以通过这种方式来进行internalClusterTest的远程调试, 如果需要进行远程调试，则需要额外添加参数`-Dtest.debug=true -Dtests.jvm.argline="-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=0.0.0.0:5005"`  
-    完整的命令如下，这里以运行SearchIT的testSearch为例子：
+远程调试：  
+
+也可以通过这种方式来进行internalClusterTest的远程调试, 如果需要进行远程调试，则需要额外添加参数`-Dtest.debug=true -Dtests.jvm.argline="-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=0.0.0.0:5005"`, 这样就可以参考文章[如何调试Fed和Havenask](https://github.com/alibaba/havenask-federation/wiki/%E5%A6%82%E4%BD%95%E8%B0%83%E8%AF%95Fed%E5%92%8CHavenask)介绍的attach方式进行远程debug。
+    
+完整的命令如下，这里以运行SearchIT的testSearch为例子：
     
 ```
     #remote attach test, 设置0.0.0.0:5005端口并且挂起等待远程attach后再运行程序
