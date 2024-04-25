@@ -275,11 +275,75 @@ fed在settings中新增了一些配置如下并为其设置了默认值，因此
 *   目前不支持同时配置schema和mappings参数，如果同时配置这两个参数，fed会抛出异常提示，用户只配置其中一个参数即可。
     
 *   用户配置schema后，fed会在用户配置的schema中配置es相关的内容（\_seq\_no, \_id, \_version, \_primary\_term, \_routing, \_source等）。
-    
 
-#### 示例：
+*   如果需要配置多值，需要将`multi_value`的值配置为`true`,并将`separator`的值配置为`,`(注:如果需要使用多值，separator必须配置为`,`),示例如下：
 
-以下参数是fed配置的与es相关的内容，fed会将这些参数与用户配置的schema做合并生成最终的schema，用户只需关注自己的schema即可。
+```
+# 创建带多值字段的索引
+PUT /_havenask/create/havenask_schema_test
+{
+  "settings": {
+    "index.engine":"havenask",
+    "number_of_shards": 1,
+    "number_of_replicas": 0
+  },
+  "schema":{
+  	"attributes":["score"],
+  	"fields":[{
+  	    "binary_field":false,
+  	    "field_name":"score",
+  	    "field_type":"INTEGER",
+  	    "multi_value": true, 
+  	    "separator": ","
+  	}],
+  	"indexs":[{
+  		"index_fields":"score",
+  		"index_name":"score",
+  		"index_type":"NUMBER"
+  	}],
+  	"table_name":"havenask_schema_test",
+  	"table_type":"normal"
+  }
+}
+
+# 写入数据
+POST havenask_schema_test/_doc
+{
+  "score":[1,2,3]
+}
+
+# 查询
+GET havenask_schema_test/_search
+{
+  "query":{
+    "match":{
+      "score":1
+    }
+  }
+}
+
+GET havenask_schema_test/_search
+{
+  "query":{
+    "match":{
+      "score":2
+    }
+  }
+}
+
+GET havenask_schema_test/_search
+{
+  "query":{
+    "match":{
+      "score":3
+    }
+  }
+}
+```
+
+#### fed相关schema介绍：
+
+以下展示fed配置的与es相关的内容，fed会将这些参数与用户配置的schema做合并生成最终的schema，用户只需关注自己的schema即可。
 
     {
         "settings":{
