@@ -62,6 +62,7 @@
 
 fed的镜像中有havenask的runtime环境，因此可以在这个环境下进行internalClusterTest的测试， 如果需要测试internalClusterTest，需要配置参数`-Dtests.internal.enable=true`；
 ```
+    # 当前路径为/home/havenask/havenask-federation/elastic-fed/
     # 运行所有的internalClusterTest测试
     ./gradlew :modules:havenask-engine:internalClusterTest -Dtests.output=true -Dtests.internal.enable=true
     
