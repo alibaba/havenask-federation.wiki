@@ -152,8 +152,15 @@ havenas目前已经支持search API，支持了部分DSL。
     
 *   [Index shard stores](https://www.elastic.co/guide/en/elasticsearch/reference/7.10/indices-shards-stores.html)
     
-
 以上接口功能上支持，但是segment相关的文档、存储信息暂时无法获取。
+
+#### Snapshot相关接口
+
+支持：
+
+*   [Repository API](https://www.elastic.co/guide/en/elasticsearch/reference/7.10/snapshot-restore-apis.html#snapshot-restore-repo-apis)
+    
+*   [Snapshot And Restore API](https://www.elastic.co/guide/en/elasticsearch/reference/7.10/snapshot-restore-apis.html#snapshot-management-apis)
 
 #### 索引状态相关
 
