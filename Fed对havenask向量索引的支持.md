@@ -115,14 +115,91 @@ POST image_index_category/_bulk
 # 注：带过滤条件的情况下，参数值中需要指定过滤条件的值以及要查询的向量，过滤条件和向量之间使用'#'分隔(query中需要对查询语句做URLEncode)，多个过滤条件之间使用逗号分隔，多个向量之间以分号分隔。
 
 # 单个过滤条件的查询语句，查询file_type为jpg的向量
-# GET /_havenask/sql?query=select _id, file_type, ((1/(1+vector_score('image_vector')))) as _score from `image_index_category` where MATCHINDEX('image_vector', 'jpg#-5.0,9.0,-12.0&n=10') order by _score desc limit 10 offset 0
-# (查询语句需做URLEncode)
-GET /_havenask/sql?query=select%20_id%2C%20file_type%2C%20((1%2F(1%2Bvector_score('image_vector'))))%20as%20_score%20from%20%60image_index_category%60%20where%20MATCHINDEX('image_vector'%2C%20'jpg%23-5.0%2C9.0%2C-12.0%26n%3D10')%20order%20by%20_score%20desc%20limit%2010%20offset%200
+GET /_havenask/sql
+{
+  "query":"select _id, file_type, ((1/(1+vector_score('image_vector')))) as _score from `image_index_category` where MATCHINDEX('image_vector', 'jpg#-5.0,9.0,-12.0&n=10') order by _score desc limit 10 offset 0"
+}
 
 # 多个过滤条件的查询语句，同时查询file_type为jpg和png的向量
-# GET /_havenask/sql?query=select _id, file_type, ((1/(1+vector_score('image_vector')))) as _score from `image_index_category` where MATCHINDEX('image_vector', 'jpg,png#-5.0,9.0,-12.0&n=10') order by _score desc limit 10 offset 0
-# (查询语句需做URLEncode)
-GET /_havenask/sql?query=select%20_id%2C%20file_type%2C%20((1%2F(1%2Bvector_score('image_vector'))))%20as%20_score%20from%20%60image_index_category%60%20where%20MATCHINDEX('image_vector'%2C%20'jpg%2Cpng%23-5.0%2C9.0%2C-12.0%26n%3D10')%20order%20by%20_score%20desc%20limit%2010%20offset%200
+{
+  "query":"select _id, file_type, ((1/(1+vector_score('image_vector')))) as _score from `image_index_category` where MATCHINDEX('image_vector', 'jpg,png#-5.0,9.0,-12.0&n=10') order by _score desc limit 10 offset 0"
+}
+```
+
+### fed对向量filter能力的支持
+fed的带过滤条件的向量索引仅支持配置一个过滤条件，如果需要关联多个过滤条件，通过在查询时指定hint来实现，使用filter来过滤。
+
+使用filter进行过滤时，只需要创建普通的向量索引即可。
+
+hint格式为：
+`/*+ SCAN_ATTR(forbidIndex='${field_name1},${field_name2}')*/`，field_name为过滤条件需要设置的过滤条件
+
+示例如下：
+```
+# 创建索引
+PUT image_index
+{
+  "settings": {
+    "index.engine": "havenask",
+    "number_of_replicas": 0
+  },
+  "mappings": {
+    "properties": {
+      "image_vector": {
+        "type": "vector",
+        "dims": 3,
+        "similarity": "l2_norm"
+      },
+      "title_vector": {
+        "type": "vector",
+        "dims": 5,
+        "similarity": "l2_norm"
+      },
+      "title": {
+        "type": "keyword"
+      },
+      "file_type": {
+        "type": "keyword"
+      }
+    }
+  }
+}
+
+#写入数据
+POST image_index/_bulk
+{ "index": { "_id": "1" } }
+{ "image_vector": [1, 5, -20], "title_vector": [12, 50, -10, 0, 1], "title": "moose family", "file_type": "jpg" }
+{ "index": { "_id": "2" } }
+{ "image_vector": [42, 8, -15], "title_vector": [25, 1, 4, -12, 2], "title": "alpine lake", "file_type": "png" }
+{ "index": { "_id": "3" } }
+{ "image_vector": [15, 11, 23], "title_vector": [1, 5, 25, 50, 20], "title": "green tree", "file_type": "jpg" }
+{ "index": { "_id": "4" } }
+{ "image_vector": [-5, 9, -12], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "png" }
+{ "index": { "_id": "5" } }
+{ "image_vector": [11, 9, 27], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "jpg" }
+{ "index": { "_id": "6" } }
+{ "image_vector": [-4, 8, -11], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "jpg" }
+{ "index": { "_id": "7" } }
+{ "image_vector": [-1, 27, -18], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "png" }
+{ "index": { "_id": "8" } }
+{ "image_vector": [-17, -11, 25], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "jpg" }
+{ "index": { "_id": "9" } }
+{ "image_vector": [-7, -7, -7], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "png" }
+{ "index": { "_id": "10" } }
+{ "image_vector": [31, 0, 21], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "jpg" }
+
+# 希望召回title='full moon'且file_type='jgp'的前3条数据
+# 不带过滤条件的情况，只能召回1条数据
+GET /_havenask/sql
+{
+  "query":"select _id, title, file_type, ((1/(1+vector_score('image_vector')))) as _score from `image_index` where title='full moon' and file_type='jpg' and MATCHINDEX('image_vector','-5.0,9.0,-12.0&n=3') order by _score desc limit 20 offset 0"
+}
+
+# 带上两个过滤条件，召回期望的3条数据
+GET /_havenask/sql
+{
+  "query":"select /*+ SCAN_ATTR(forbidIndex='title,file_type')*/ _id, title, file_type, ((1/(1+vector_score('image_vector')))) as _score from `image_index` where title='full moon' and file_type='jpg' and MATCHINDEX('image_vector','-5.0,9.0,-12.0&n=3') order by _score desc limit 20 offset 0"
+}
 ```
 
 ### 参数说明：
