@@ -134,8 +134,10 @@ API总体上与elastic search创建索引的API类似，增加了"cluster"、"s
 
 ## API 参数说明
 
-|  settings  |  同es创建索引的settings配置  |
+|  参数 |  说明 |
 | --- | --- |
+|  settings  |  同es创建索引的settings配置  |
+| mapping | 同es创建索引的mapping配置 |
 |  alias  |  同es创建索引的alias配置  |
 |  cluster  |  havenask的cluster配置，具体见[cluster配置](https://havenask.net/#/doc/v1-1-0/sql/petool/config/clusterconfig)  |
 |  schema  |  havenask的schema配置，具体见[schema配置](https://havenask.net/#/doc/v1-1-0/sql/petool/config/schemaconfig)  |
