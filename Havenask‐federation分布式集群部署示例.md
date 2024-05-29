@@ -13,9 +13,9 @@ fed的快速开始中介绍了单机版的使用方式，本文介绍fed的分�
 sh create_container.sh <CONTAINER_NAME> <IMAGE_NAME>
 
 #示例命令：
-sh create_container.sh node0 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.2.0
-sh create_container.sh node1 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.2.0
-sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.2.0
+sh create_container.sh node0 registry.cn-hangzhou.aliyuncs.com/havenask/fed:latest
+sh create_container.sh node1 registry.cn-hangzhou.aliyuncs.com/havenask/fed:latest
+sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:latest
 ```
 ### 启动fed
 由于要在三个容器中进行操作，我们需要多个终端来进入不同的容器进行操作。
@@ -125,7 +125,7 @@ sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.2.
 sh create_container.sh <CONTAINER_NAME> <IMAGE_NAME>
 
 #示例命令：
-sh create_container.sh node0 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.2.0
+sh create_container.sh node0 registry.cn-hangzhou.aliyuncs.com/havenask/fed:latest
 ```
 #### 进入容器
 首先对node0进行操作，本次示例中，node0的角色是master以及ingest<br>
@@ -172,7 +172,7 @@ sh create_container.sh node0 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.2.
 sh create_container.sh <CONTAINER_NAME> <IMAGE_NAME>
 
 #示例命令：
-sh create_container.sh node1 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.2.0
+sh create_container.sh node1 registry.cn-hangzhou.aliyuncs.com/havenask/fed:latest
 ```
 #### 进入容器
 本次示例中，node1的角色是data<br>
@@ -211,7 +211,7 @@ sh create_container.sh node1 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.2.
 sh create_container.sh <CONTAINER_NAME> <IMAGE_NAME>
 
 #示例命令：
-sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:1.2.0
+sh create_container.sh node2 registry.cn-hangzhou.aliyuncs.com/havenask/fed:latest
 ```
 #### 进入容器
 本次示例中，node2的角色是data<br>
