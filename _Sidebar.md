@@ -23,6 +23,7 @@
     * [如何调试Fed和Havenask](https://github.com/alibaba/havenask-federation/wiki/%E5%A6%82%E4%BD%95%E8%B0%83%E8%AF%95Fed%E5%92%8CHavenask)
     * [在fed镜像中进行fed开发以及internalClusterTest测试](https://github.com/alibaba/havenask-federation/wiki/%E5%9C%A8fed%E9%95%9C%E5%83%8F%E4%B8%AD%E8%BF%9B%E8%A1%8Cfed%E5%BC%80%E5%8F%91%E4%BB%A5%E5%8F%8AinternalClusterTest%E6%B5%8B%E8%AF%95)
 * Release notes：
+    * [v1.2.0](https://github.com/alibaba/havenask-federation/wiki/v1.2.0-release-notes)
     * [v1.1.0](https://github.com/alibaba/havenask-federation/wiki/v1.1.0-release-notes)
     * [v1.0.0](https://github.com/alibaba/havenask-federation/wiki/v1.0.0-release-notes)
     * [v0.5.0](https://github.com/alibaba/havenask-federation/wiki/v0.5.0-release-notes)
