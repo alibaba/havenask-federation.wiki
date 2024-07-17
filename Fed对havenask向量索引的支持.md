@@ -112,7 +112,7 @@ POST image_index_category/_bulk
 
 # 查询数据
 # 目前仅支持使用sql查询
-# 注：带过滤条件的情况下，参数值中需要指定过滤条件的值以及要查询的向量，过滤条件和向量之间使用'#'分隔(query中需要对查询语句做URLEncode)，多个过滤条件之间使用逗号分隔，多个向量之间以分号分隔。
+# 注：带过滤条件的情况下，参数值中需要指定过滤条件的值以及要查询的向量，过滤条件和向量之间使用'#'分隔，多个过滤条件之间使用逗号分隔，多个向量之间以分号分隔。
 
 # 单个过滤条件的查询语句，查询file_type为jpg的向量
 GET /_havenask/sql
@@ -121,6 +121,7 @@ GET /_havenask/sql
 }
 
 # 多个过滤条件的查询语句，同时查询file_type为jpg和png的向量
+GET /_havenask/sql
 {
   "query":"select _id, file_type, ((1/(1+vector_score('image_vector')))) as _score from `image_index_category` where MATCHINDEX('image_vector', 'jpg,png#-5.0,9.0,-12.0&n=10') order by _score desc limit 10 offset 0"
 }
