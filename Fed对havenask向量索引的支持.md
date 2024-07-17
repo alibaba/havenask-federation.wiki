@@ -58,11 +58,95 @@ POST image_index/_search
   "fields": [ "title", "file_type" ]
 }
 ```
+### 使用knn filter进行带过滤条件的向量检索
+fed目前支持使用knn filter来按照过滤条件进行向量检索
+示例如下：
+```
+# 创建索引
+PUT image_index
+{
+  "settings": {
+    "index.engine": "havenask",
+    "number_of_replicas": 0
+  },
+  "mappings": {
+    "properties": {
+      "image_vector": {
+        "type": "vector",
+        "dims": 3,
+        "similarity": "l2_norm"
+      },
+      "title_vector": {
+        "type": "vector",
+        "dims": 5,
+        "similarity": "l2_norm"
+      },
+      "title": {
+        "type": "keyword"
+      },
+      "file_type": {
+        "type": "keyword"
+      }
+    }
+  }
+}
 
-### 带过滤条件的向量索引
+#写入数据
+POST image_index/_bulk
+{ "index": { "_id": "1" } }
+{ "image_vector": [1, 5, -20], "title_vector": [12, 50, -10, 0, 1], "title": "moose family", "file_type": "jpg" }
+{ "index": { "_id": "2" } }
+{ "image_vector": [42, 8, -15], "title_vector": [25, 1, 4, -12, 2], "title": "alpine lake", "file_type": "png" }
+{ "index": { "_id": "3" } }
+{ "image_vector": [15, 11, 23], "title_vector": [1, 5, 25, 50, 20], "title": "green tree", "file_type": "jpg" }
+{ "index": { "_id": "4" } }
+{ "image_vector": [-5, 9, -12], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "png" }
+{ "index": { "_id": "5" } }
+{ "image_vector": [11, 9, 27], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "jpg" }
+{ "index": { "_id": "6" } }
+{ "image_vector": [-4, 8, -11], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "jpg" }
+{ "index": { "_id": "7" } }
+{ "image_vector": [-1, 27, -18], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "png" }
+{ "index": { "_id": "8" } }
+{ "image_vector": [-17, -11, 25], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "jpg" }
+{ "index": { "_id": "9" } }
+{ "image_vector": [-7, -7, -7], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "png" }
+{ "index": { "_id": "10" } }
+{ "image_vector": [31, 0, 21], "title_vector": [1, 5, 25, 50, 20], "title": "full moon", "file_type": "jpg" }
+
+# 使用knn filter带过滤条件召回数据
+GET image_index/_search
+{
+  "knn": {
+    "field": "image_vector",
+    "query_vector": [-5, 9, -12],
+    "k": 10,
+    "num_candidates": 100,
+    "filter":[
+      {
+        "term": {
+          "file_type": "png"
+        }
+      }
+    ]
+  },
+  "size":10
+}
+```
+
+### 带过滤条件的向量索引（使用sql语句进行查询）
 引入过滤条件的目的是为了支持按照过滤条件进行向量检索，比如一个图片有不同的类别，如果不指定过滤条件构建向量索引，只是对检索出来的向量进行过滤很可能会出现无结果的情况。查询时需要指定待检索的过滤条件。
 
 如果想要使用带过滤条件的向量索引，只需要为category参数配置想要指定的过滤条件字段即可。
+
+
+注：
+
+如果向量索引类型为l2_norm，则打分公式为`((1/(1+vector_score('image_vector')))) as _score`，
+
+如果向量索引类型为dot_product，则打分公式为`(((1+vector_score('image_vector'))/2)) as _score`，
+
+具体可以参考文档 https://www.elastic.co/guide/en/elasticsearch/reference/8.10/dense-vector.html#dense-vector-similarity 中similarity部分的说明
 #### 使用示例
 ```
 # 创建索引
@@ -78,13 +162,7 @@ PUT image_index_category
         "type": "vector",
         "dims": 3,
         "similarity": "l2_norm",
-        "category": "file_type",
-        "index_options": {
-          "type":"hnsw",
-          "rt_index_params":{
-            "proxima.oswg.streamer.segment_size":2048
-          }
-        }
+        "category": "file_type"
       },
       "title_vector": {
         "type": "vector",
@@ -127,13 +205,22 @@ GET /_havenask/sql
 }
 ```
 
-### fed对向量filter能力的支持
+### fed对向量filter能力的支持（使用sql语句进行查询）
 fed的带过滤条件的向量索引仅支持配置一个过滤条件，如果需要关联多个过滤条件，通过在查询时指定hint来实现，使用filter来过滤。
 
 使用filter进行过滤时，只需要创建普通的向量索引即可。
 
 hint格式为：
 `/*+ SCAN_ATTR(forbidIndex='${field_name1},${field_name2}')*/`，field_name为过滤条件需要设置的过滤条件
+
+
+注：
+
+如果向量索引类型为l2_norm，则打分公式为`((1/(1+vector_score('image_vector')))) as _score`，
+
+如果向量索引类型为dot_product，则打分公式为`(((1+vector_score('image_vector'))/2)) as _score`，
+
+具体可以参考文档 https://www.elastic.co/guide/en/elasticsearch/reference/8.10/dense-vector.html#dense-vector-similarity 中similarity部分的说明
 
 示例如下：
 ```
