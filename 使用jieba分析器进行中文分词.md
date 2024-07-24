@@ -43,11 +43,17 @@ havenask内置了jieba分析器、简单分析器以及单字分析器，本文�
     }
     
     # SQL查询
-    GET _havenask/sql?query=select _id, bm25_score() as _score from `jieba_test` where MATCHINDEX('foo', '你好世界', 'default_op:OR') order by _score desc limit 10 offset 0
+    GET _havenask/sql
+    {
+      "query":"select _id, bm25_score() as _score from `jieba_test` where MATCHINDEX('foo', '你好世界', 'default_op:OR') order by _score desc limit 10 offset 0"
+    }
 
 想要查看jieba分析器的分析结果，可以在对应的sql查询语句后面添加来查看分析器的分析结果：
 
-    GET _havenask/sql?query=select _id, bm25_score() as _score from `jieba_test` where MATCHINDEX('foo', '你好世界', 'default_op:OR') order by _score desc limit 10 offset 0&trace=DEBUG
+    GET _havenask/sql?trace=DEBUG
+    {
+      "query":"select _id, bm25_score() as _score from `jieba_test` where MATCHINDEX('foo', '你好世界', 'default_op:OR') order by _score desc limit 10 offset 0"
+    }
 
 可以在TRACE INFO中看到如下的内容，即jieba分析器将"你好世界"tokenize为"你好"、"世界":
 
